@@ -1,4 +1,3 @@
-
 class OrderModel {
   final int id;
   final String orderNumber;
@@ -22,16 +21,29 @@ class OrderModel {
     this.createdAt,
   });
 
+  // Mengubah angka dari int, double, atau String menjadi int.
+  static int _parseInt(dynamic value) {
+    if (value == null) return 0;
+
+    if (value is int) return value;
+
+    if (value is num) return value.round();
+
+    final parsed = num.tryParse(value.toString().trim());
+
+    return parsed?.round() ?? 0;
+  }
+
   factory OrderModel.fromJson(Map<String, dynamic> json) {
     return OrderModel(
-      id: int.parse(json['id'].toString()),
-      orderNumber: json['order_number'] ?? '',
-      totalPrice: int.parse(json['total_price'].toString()),
-      status: json['status'] ?? '',
-      paymentMethod: json['payment_method'] ?? '',
+      id: _parseInt(json['id']),
+      orderNumber: json['order_number']?.toString() ?? '',
+      totalPrice: _parseInt(json['total_price']),
+      status: json['status']?.toString() ?? '',
+      paymentMethod: json['payment_method']?.toString() ?? '',
       deliveryDate: json['delivery_date']?.toString(),
       deliveryTime: json['delivery_time']?.toString(),
-      notes: json['notes'],
+      notes: json['notes']?.toString(),
       createdAt: json['created_at']?.toString(),
     );
   }
